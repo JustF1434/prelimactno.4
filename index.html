@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Registration Page</title>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+
+    <form id="myForm">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" placeholder="Re-enter password" required>
+      </div>
+
+      <div>
+        <span id="error"></span>
+      </div>
+      <button type="submit">Register</button>
+    </form>
+
+  </div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
+<script>
+  $("#myForm").on("submit", function(event) {
+    event.preventDefault();
+
+    const username = $("#username").val().trim();
+    const email = $("#email").val().trim();
+    const password = $("#password").val();
+    const confirmPassword = $("#confirm-password").val();
+    const error = $("#error");
+
+    error.css("color", "red"); // Default color
+    error.text(""); // Clear previous errors
+
+    // Basic empty field check
+    if (!username || !email || !password || !confirmPassword) {
+      error.text("All fields are required.");
+      return;
+    }
+
+    // Password validation rules
+    const rules = [
+      { test: password.length >= 8, message: "Password must be at least 8 characters." },
+      { test: password.length <= 15, message: "Password must be no more than 15 characters." },
+      { test: /[A-Z]/.test(password), message: "Password must contain at least one uppercase letter." },
+      { test: /[a-z]/.test(password), message: "Password must contain at least one lowercase letter." },
+      { test: /[0-9]/.test(password), message: "Password must contain at least one number." },
+      { test: /[@$!%*?&]/.test(password), message: "Password must contain at least one special character (@$!%*?&)." },
+      { test: password === confirmPassword, message: "Passwords do not match." }
+    ];
+
+    for (let rule of rules) {
+      if (!rule.test) {
+        error.text(rule.message);
+        return;
+      }
+    }
+
+    // If all validations pass
+    error.css("color", "green");
+    error.text("Registration successful!");
+    $("#myForm")[0].reset();
+  });
+</script>
+
+</body>
+</html>
